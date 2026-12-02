@@ -9,6 +9,8 @@ rebalance workouts, read your fitness, fatigue and form (CTL/ATL/TSB), analyse y
 fix the TSS of rides without a power meter and manage your weight goal and daily calorie
 targets. Every planned workout then shows up on Zwift or your Wahoo.
 
+📖 [Setup guide & tool reference on leanraceplan.com/mcp](https://www.leanraceplan.com/mcp)
+
 🔗 [leanraceplan.com](https://www.leanraceplan.com) ·
 🤖 [Make ChatGPT or Claude your cycling coach](https://www.leanraceplan.com/ai-cycling-coach) ·
 🚴 [Send your plan to Zwift & Wahoo](https://www.leanraceplan.com/zwift-wahoo-sync) ·
