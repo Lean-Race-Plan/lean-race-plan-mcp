@@ -3,8 +3,8 @@
   "name": "com.leanraceplan/lean-race-plan",
   "title": "Lean Race Plan",
   "description": "AI cycling coach: plan workouts, read CTL/ATL/TSB, manage calorie targets. Syncs to Zwift & Wahoo.",
-  "version": "1.0.0",
-  "websiteUrl": "https://www.leanraceplan.com/ai-cycling-coach",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.leanraceplan.com/mcp",
   "repository": {
     "url": "https://github.com/Lean-Race-Plan/lean-race-plan-mcp",
     "source": "github"
@@ -13,16 +13,22 @@
     {
       "src": "https://www.leanraceplan.com/app-icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
+      "url": "https://www.leanraceplan.com/api/mcp"
+    },
+    {
+      "type": "streamable-http",
       "url": "https://www.leanraceplan.com/api/mcp/{token}",
       "variables": {
         "token": {
-          "description": "Your personal connector key (starts with lrp_). Generate it for free at https://www.leanraceplan.com/settings?setup=ai",
+          "description": "Only for clients without OAuth: your personal connector key (starts with lrp_), generated in Settings at https://www.leanraceplan.com/settings?setup=ai",
           "isRequired": true,
           "isSecret": true,
           "placeholder": "lrp_..."

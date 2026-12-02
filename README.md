@@ -57,29 +57,25 @@ Lean Race Plan  ⇄  your AI (Claude, ChatGPT, …)  →  Intervals.icu  →  Zw
 
 ## Connect
 
-1. Sign in and open **[Settings → Claude & ChatGPT connector](https://www.leanraceplan.com/settings?setup=ai)**.
-2. Generate your personal connector URL. It looks like:
+**Server URL:** `https://www.leanraceplan.com/api/mcp`
 
-   ```
-   https://www.leanraceplan.com/api/mcp/lrp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   ```
+Add it to your AI and sign in with your Lean Race Plan account when asked:
 
-3. Add it to your AI:
+| Client | Where |
+|---|---|
+| **Claude** (web, desktop, mobile) | Settings → Connectors → *Add custom connector* → paste the URL → *Connect* → sign in and *Allow* |
+| **ChatGPT** | Settings → Apps & Connectors → Advanced → turn on *Developer mode* → *Create* → paste the URL, authentication *OAuth* → sign in and *Allow* |
+| **Claude Code** | `claude mcp add --transport http leanraceplan https://www.leanraceplan.com/api/mcp`, then `/mcp` → *Authenticate* |
+| **Cursor** | `~/.cursor/mcp.json` → `{"mcpServers": {"leanraceplan": {"url": "https://www.leanraceplan.com/api/mcp"}}}` |
+| **VS Code** | user `mcp.json` → `{"servers": {"leanraceplan": {"type": "http", "url": "https://www.leanraceplan.com/api/mcp"}}}` |
 
-   | Client | Where |
-   |---|---|
-   | **Claude** (web, desktop, mobile) | Settings → Connectors → *Add custom connector* → paste the URL |
-   | **ChatGPT** | Settings → Apps & Connectors → Advanced → turn on *Developer mode* → *Create* → paste the URL, no authentication |
-   | **Claude Code** | `claude mcp add --transport http leanraceplan <your-url>` |
-   | **Cursor** | `~/.cursor/mcp.json` → `{"mcpServers": {"leanraceplan": {"url": "<your-url>"}}}` |
-   | **VS Code** | user `mcp.json` → `{"servers": {"leanraceplan": {"type": "http", "url": "<your-url>"}}}` |
+Then ask: *"What's on my training plan this week?"*
 
-4. Ask: *"What's on my training plan this week?"*
+Sign-in uses OAuth: the app never sees your password, and you can disconnect it at any
+time under [Settings → Claude & ChatGPT connector](https://www.leanraceplan.com/settings?setup=ai).
+Clients that cannot sign in can use a personal URL with a secret key from the same page.
 
 Step-by-step instructions for every client: **[docs/setup.md](docs/setup.md)**.
-
-> **Keep your URL private.** It contains a secret key, and anyone who has it can read and
-> change your training plan. You can regenerate or revoke it in Settings at any time.
 
 ## Tools
 
@@ -111,8 +107,8 @@ Parameters and details: **[docs/tools.md](docs/tools.md)**.
 
 The connector reads and writes the training data in your own Lean Race Plan account and
 nothing else. What is stored, and how to export or delete it, is described in the
-[privacy policy](https://www.leanraceplan.com/privacy). Revoking the URL in Settings cuts off
-access immediately.
+[privacy policy](https://www.leanraceplan.com/privacy). Disconnecting an app in Settings cuts
+off its access immediately.
 
 ## Support
 
